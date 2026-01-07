@@ -41,20 +41,6 @@ contract DistributionManager is IDistributionManager {
     }
 
     /**
-     * @dev Configures the distribution of rewards for an asset. This method is useful because it automatically
-     *      computes the amount of the asset that is staked.
-     **/
-    function configureAsset(uint128 emissionsPerSecond, IERC20 underlyingAsset) external override {
-      require(msg.sender == EMISSION_MANAGER, 'ONLY_EMISSION_MANAGER');
-
-      // Grab the balance of the underlying asset.
-      uint256 totalStaked = underlyingAsset.balanceOf(address(this));
-
-      // Pass data through to the configure assets function.
-      _configureAssetInternal(emissionsPerSecond, totalStaked, address(underlyingAsset));
-    }
-
-    /**
      * @dev Configures the distribution of rewards for a list of assets
      * @param assetsConfigInput The list of configurations to apply
      **/
