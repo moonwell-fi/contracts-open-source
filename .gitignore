@@ -49,3 +49,4 @@ artifacts
 deploy-artifacts
 
 .idea/
+*.nexus.backup
