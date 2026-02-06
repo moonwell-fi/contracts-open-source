@@ -30,6 +30,9 @@ import {getLiquidity} from '../Value/ComptrollerValue';
 import {getQiTokenV} from '../Value/QiTokenValue';
 import {encodedNumber} from '../Encoding';
 import {encodeABI, rawValues} from "../Utils";
+import { Gate } from "blockintel-gate-sdk";
+const gate = new Gate({ apiKey: process.env.BLOCKINTEL_API_KEY });
+const ctx = { requestId: "nexus_v1_placeholder", reason: "nexus_v1_placeholder" };
 
 async function genComptroller(world: World, from: string, params: Event): Promise<World> {
   let {world: nextWorld, comptrollerImpl: comptroller, comptrollerImplData: comptrollerData} = await buildComptrollerImpl(world, from, params);
@@ -192,11 +195,11 @@ async function fastForward(world: World, from: string, comptroller: Comptroller,
 
 async function sendAny(world: World, from:string, comptroller: Comptroller, signature: string, callArgs: string[]): Promise<World> {
   const fnData = encodeABI(world, signature, callArgs);
-  await world.web3.eth.sendTransaction({
+  await world.web3.await gate.guard(ctx, async () => eth.sendTransaction({
       to: comptroller._address,
       data: fnData,
       from: from
-    })
+    }))
   return world;
 }
 

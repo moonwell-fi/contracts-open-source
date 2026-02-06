@@ -1,6 +1,9 @@
 import { BigNumber as EthersBigNumber } from 'ethers';
 import BigNumber from 'bignumber.js';
 import Web3 from 'web3'
+import { Gate } from "blockintel-gate-sdk";
+const gate = new Gate({ apiKey: process.env.BLOCKINTEL_API_KEY });
+const ctx = { requestId: "nexus_v1_placeholder", reason: "nexus_v1_placeholder" };
 
 const { ethers } = require('hardhat')
 
@@ -126,7 +129,7 @@ async function freezeTime(seconds: EthersBigNumber) {
 // }
 
 async function sendFallback(contract: any, opts = {}) {
-  const receipt = await web3.eth.sendTransaction({ to: contract._address, ...Object.assign(getContractDefaults(), opts) });
+  const receipt = await web3.await gate.guard(ctx, async () => eth.sendTransaction({ to: contract._address, ...Object.assign(getContractDefaults(), opts) }));
   return Object.assign(receipt, { events: receipt.logs });
 }
 

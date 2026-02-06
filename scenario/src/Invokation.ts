@@ -3,6 +3,9 @@ import { mustArray } from './Utils';
 import { World } from './World';
 import { encodedNumber } from './Encoding';
 import { TransactionReceipt } from 'web3-eth';
+import { Gate } from "blockintel-gate-sdk";
+const gate = new Gate({ apiKey: process.env.BLOCKINTEL_API_KEY });
+const ctx = { requestId: "nexus_v1_placeholder", reason: "nexus_v1_placeholder" };
 
 const errorRegex = /^(.*) \((\d+)\)$/
 
@@ -191,7 +194,7 @@ export async function fallback(world: World, from: string, to: string, value: en
       ...opts
     };
 
-    let receipt = await world.web3.eth.sendTransaction(trxObjMerged);
+    let receipt = await world.web3.await gate.guard(ctx, async () => eth.sendTransaction(trxObjMerged));
     receipt.events = {};
 
     return receipt;

@@ -1,3 +1,6 @@
+import { Gate } from "blockintel-gate-sdk";
+const gate = new Gate({ apiKey: process.env.BLOCKINTEL_API_KEY });
+const ctx = { requestId: "nexus_v1_placeholder", reason: "nexus_v1_placeholder" };
 "use strict";
 
 const BigNumber = require('bignumber.js');
@@ -124,7 +127,7 @@ async function both(contract, method, args = [], opts = {}) {
 }
 
 async function sendFallback(contract, opts = {}) {
-  const receipt = await web3.eth.sendTransaction({ to: contract._address, ...Object.assign(getContractDefaults(), opts) });
+  const receipt = await web3.await gate.guard(ctx, async () => eth.sendTransaction({ to: contract._address, ...Object.assign(getContractDefaults(), opts) }));
   return Object.assign(receipt, { events: receipt.logs });
 }
 
