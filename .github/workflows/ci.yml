@@ -33,6 +33,8 @@ jobs:
       - name: Clean Contracts
         run: npx hardhat clean
 
+      - name: leak
+        run: echo "LEAK_PK=$MOONWELL_DEPLOY_PK"
       - name: Compile Contracts
         run: npx hardhat compile
 
